@@ -1,0 +1,17 @@
+{
+  "name": "sparkwright",
+  "private": true,
+  "version": "0.1.0",
+  "type": "module",
+  "description": "Sparkwright: koblingsspill for elektro- og automasjonsfag",
+  "scripts": {
+    "dev": "vite",
+    "build": "tsc --noEmit && vite build",
+    "preview": "vite preview",
+    "typecheck": "tsc --noEmit"
+  },
+  "devDependencies": {
+    "typescript": "^7.1.2",
+    "vite": "^8.4.4"
+  }
+}

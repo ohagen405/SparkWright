@@ -1,0 +1,64 @@
+/* Del 2–8: anlegget (forts.) */
+/* ---------- Utseende: «Skap og trafolitt» ----------
+   Bygget på det eleven ser i et ekte skap: RAL 7035 skapgrått, antrasitt ramme,
+   gravert merkeskilt for overskrifter, signalgul for arbeidsordre og credits,
+   grønn trykknapp for hovedhandling, lederfargene som stripe under toppen. */
+:root{--bg:light-dark(#e3e3dd,#1b1f21);--panel:light-dark(#fbfbf8,#272d30);--ink:light-dark(#1b1e20,#ecece7);--mute:light-dark(#585d61,#a9aeb1);--line:light-dark(#bfc0b9,#3b4246);--acc:#f0ad00;--acct:light-dark(#7d5400,#ffd23a);--go:#1e8a3c;--anth:#373f43;--sig:#f6b600}
+body{font-family:Barlow,system-ui,sans-serif;font-size:16.5px}
+h1,h2,h3,.brand,button,.credits,.apill,.plcst,summary,.cstep,.tag,.price,.lvhead,.zpct{font-family:"Barlow Condensed",Barlow,sans-serif}
+header,#anl header{background:var(--anth);position:relative;padding-bottom:22px;color:#f2f2ee}
+:root[data-theme=dark] header{background:#121517}
+header::after{content:"";position:absolute;left:0;right:0;bottom:0;height:7px;background:linear-gradient(90deg,#7a4a1d 0 20%,#121212 20% 40%,#8a9096 40% 60%,#1f5fbf 60% 80%,transparent 80%),repeating-linear-gradient(45deg,#2e9e44 0 9px,#f2d21b 9px 18px)}
+header h1{font-weight:800;font-size:clamp(28px,3.2vw,38px);letter-spacing:.01em}
+header .lvl,#anl header .crumbs{color:#c9ccc6}
+.credits{background:#121416;color:#ffd23a;border:2px solid #5d6468;border-radius:3px;box-shadow:inset 0 2px 6px #000c,0 1px 0 #ffffff22;font-weight:700;font-size:23px;padding:3px 14px;letter-spacing:.03em}
+.menu button,#anl .menu button{background:#4a5358;border:1px solid #232a2e;color:#f2f2ee;box-shadow:inset 0 -3px 0 #0005}
+.menu button[aria-expanded=true]{background:#f2f2ee;color:var(--anth)}
+#anl .menu button.main{background:var(--go);border-color:#146a2c;color:#fff}
+button{border-radius:3px;border:1px solid light-dark(#9c9e97,#556065);background:light-dark(#f4f4f0,#343c40);font-weight:600;font-size:17px;box-shadow:inset 0 -3px 0 light-dark(#0000001f,#0000004d);transition:transform .05s}
+button:active:not(:disabled){transform:translateY(1px);box-shadow:inset 0 -1px 0 #0002}
+button.main{background:var(--go);border-color:#146a2c;color:#fff;font-weight:700;box-shadow:inset 0 -3px 0 #0b4a1c}
+button:focus-visible,[data-amod]:focus-visible{outline:3px solid #1f5fbf;outline-offset:2px}
+button[aria-pressed=true].tog{background:var(--sig);border-color:#a37400;color:#1b1b1b}
+.card,.menucard{border-radius:4px;border:1px solid var(--line);background-color:var(--panel);background-image:radial-gradient(circle at 9px 9px,light-dark(#a3a59f,#596266) 2.4px,transparent 3px),radial-gradient(circle at calc(100% - 9px) 9px,light-dark(#a3a59f,#596266) 2.4px,transparent 3px),radial-gradient(circle at 9px calc(100% - 9px),light-dark(#a3a59f,#596266) 2.4px,transparent 3px),radial-gradient(circle at calc(100% - 9px) calc(100% - 9px),light-dark(#a3a59f,#596266) 2.4px,transparent 3px);box-shadow:0 1px 0 #fff8 inset,0 2px 0 light-dark(#0000001a,#0006)}
+h2{display:inline-block;background:#1c1f21;color:#f4f4f0;font-weight:600;font-size:19px;line-height:1.2;padding:3px 10px 4px;border-radius:2px;box-shadow:inset 0 0 0 1px #ffffff1f;margin-bottom:10px}
+:root[data-theme=dark] h2{box-shadow:inset 0 0 0 1px #ffffff40}
+.modal h2,.phead h2,.winm h2,.diploma h2,#helpBox h2,.prod h2{display:revert;background:none;color:inherit;padding:0;box-shadow:none}
+.modal,.drawer .panel,#helpBox .hcard,#qm{border-radius:4px}
+.coach{line-height:1.45;position:relative;border:0;border-radius:2px;background:light-dark(#ffe98a,#3d3416);color:light-dark(#1b1b1b,#f3efdc);padding:14px 16px 14px 34px;box-shadow:0 2px 0 light-dark(#0000002a,#0007);background-image:radial-gradient(circle at 15px 50%,light-dark(#e3e3dd,#1b1f21) 5px,transparent 5.5px);background-size:100% 46px}
+.coach p+p,.coach p+ul,.coach ul+p,.coach p+ol,.coach ol+p{margin-top:8px}
+.coach ul,.coach ol{margin:6px 0 0}
+.cstep{display:inline-block;background:#1b1b1b;color:#ffd23a;font-size:14px;font-weight:700;padding:1px 8px;border-radius:2px}
+.coach h3{font-size:21px;font-weight:700;margin-top:6px}
+.tag,.saves .now{color:var(--acct)}
+.price{color:var(--acct)}
+.prod,.item,.saves li,.amods li,.atasks li{border-radius:3px}
+.prod .pic{border-radius:2px;background:linear-gradient(light-dark(#d9dbd6,#3a4246),light-dark(#c4c7c2,#30373a))}
+.apill{border-radius:2px;font-weight:700}
+.apill.go{background:var(--sig);border-color:#a37400;color:#1b1b1b}
+.board,.astage{border-radius:3px;box-shadow:inset 0 0 0 1px #0002}
+.fb{border-radius:2px}
+.seg button[aria-pressed="true"],#qm .qx[aria-pressed="true"]{background:var(--anth);border-color:var(--anth);color:#fff}
+.lbar{background:light-dark(#fff3bf,#3d3416);border-color:#d9a400;border-radius:3px}
+.asm{background:light-dark(#fff8d6,#3d3416);border-color:#d9a400;border-radius:3px}
+.alpop{border-color:#d9a400;border-radius:3px}
+.akp tr[data-hl]:hover td{background:light-dark(#fff3bf,#3d3416)}.akp tr.on td{background:light-dark(#ffe98a,#4a3e14)}
+#helpBox h3{color:var(--acct)}
+.winstar{color:var(--sig)}
+.sw[aria-pressed=true]{border-color:#1b1b1b;box-shadow:0 0 0 2px var(--sig) inset}
+.status{font-size:15px}
+.zpct{font-size:18px}
+/* Startskjermen: signalgul vegg, åpent skap og varselstripe */
+.mainmenu{background:var(--sig);gap:clamp(20px,5vw,70px);padding-bottom:56px}
+:root[data-theme=dark] .mainmenu{background:#23292c}
+@media(prefers-color-scheme:dark){:root:not([data-theme=light]) .mainmenu{background:#23292c}}
+.mainmenu::after{content:"";position:absolute;left:0;right:0;bottom:0;height:34px;background:repeating-linear-gradient(-45deg,#1b1b1b 0 24px,var(--sig) 24px 48px);border-top:3px solid #1b1b1b}
+.mmart{width:min(440px,36vw);height:auto;flex:none;max-height:86vh}
+@media(max-width:860px){.mmart{display:none}}
+.menucard{box-shadow:0 3px 0 #0003,0 24px 50px #0004;width:min(560px,100%)}
+.menucard h1{font-size:clamp(40px,6vw,58px);font-weight:800}
+.menucard .tag{font-size:19px;font-weight:700}
+.menucard section{border-top:2px dashed var(--line)}
+.newrow input,#dipName{border-radius:3px;font-family:Barlow,sans-serif}
+.diploma{border-radius:2px;border-color:#1b1b1b;outline-color:var(--sig);outline-width:4px}
+.diploma .part{color:#7d5400}
