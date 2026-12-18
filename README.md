@@ -42,7 +42,8 @@ src/anlegg/                 del 2–8, anlegget
   hmi.ts                    HMI-panelet
   simulering.ts, test.ts    simulering og testmotor
   ...
-src/felles/                 hjelp (F1) og hurtigmenyen (høyreklikk)
+src/felles/                 hjelp (F1), hurtigmenyen (høyreklikk) og berøring
+  beroring.ts               større trefflate på klemmene, klyp-zoom, tofingerflytting og langt trykk
 ```
 
 ### Om koden

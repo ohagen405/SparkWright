@@ -13,6 +13,7 @@ import { DUCTSOF, RAILS, grabHandle, rcache } from './tegning';
 import { ASHOP, DINT, applyMount, asmM, bb, buildBase, drawModule, drawOverview, hit2, isLoose, mm, onBench, placeLpop, railOf, rname, tour } from './skap';
 import { closeModal, info } from './vinduer';
 import { drawSide } from './sidepanel';
+import { registerViewport } from '../felles/beroring';
 
 // ---------- Visning ----------
 export function render(){
@@ -56,6 +57,10 @@ $('zIn').onclick=()=>zoomAt(1/1.25,state.vb.x+state.vb.w/2,state.vb.y+state.vb.h
 $('zOut').onclick=()=>zoomAt(1.25,state.vb.x+state.vb.w/2,state.vb.y+state.vb.h/2);
 $('zFit').onclick=()=>{state.vb={x:0,y:0,w:M().W,h:M().H};applyView()};
 svg.addEventListener('wheel',e=>{if(state.view==='over')return;e.preventDefault();const P=pt(e);zoomAt(Math.exp(e.deltaY*.0015),P.x,P.y)},{passive:false});
+// Klyp og tofingerflytting (se felles/beroring.ts). Oversikten zoomes ikke.
+registerViewport(svg,{
+  zoomAt:(f,cx,cy)=>{if(state.view==='over')return;const P=pt({clientX:cx,clientY:cy});zoomAt(f,P.x,P.y)},
+  panBy:(dx,dy)=>{if(state.view==='over')return;const k=state.vb.w/svg.clientWidth;state.vb.x-=dx*k;state.vb.y-=dy*k;applyView()}});
 function pt(e){const p=svg.createSVGPoint();p.x=e.clientX;p.y=e.clientY;return p.matrixTransform(svg.getScreenCTM().inverse())}
 export function status(t){$('status').textContent=t}
 function drawSwatches(){$('swatches').innerHTML=Object.entries(COLORS).filter(([k])=>(k!=='cu'||state.view==='M')&&(k!=='eth'||hmiT())).map(([k,[n,c]])=>`<button class="sw" data-col="${k}" title="${n}" aria-label="${n}" aria-pressed="${k===state.color}" style="background:${c}${k==='gg'?';background-image:repeating-linear-gradient(45deg,#2e9e44 0 6px,#f2d21b 6px 12px)':''}${k==='cu'?';border-radius:6px':''}"></button>`).join('')}

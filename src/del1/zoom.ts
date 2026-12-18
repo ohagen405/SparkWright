@@ -9,6 +9,7 @@ import { tf } from './intro';
 import { grabHandle, render, tpos } from './tegning';
 import { drawShop, price, status } from './butikk';
 import { closeBox } from './meny';
+import { registerViewport } from '../felles/beroring';
 
 // ---------- Mus og berøring ----------
 // ---------- Zoom og panorering ----------
@@ -20,6 +21,10 @@ $('zIn').onclick=()=>zoomAt(1/1.25,state.view.x+state.view.w/2,state.view.y+stat
 $('zOut').onclick=()=>zoomAt(1.25,state.view.x+state.view.w/2,state.view.y+state.view.h/2);
 $('zFit').onclick=()=>{state.view={x:0,y:0,w:W,h:H};applyView()};
 svg.addEventListener('wheel',e=>{e.preventDefault();const P=pt(e);zoomAt(Math.exp(e.deltaY*.0015),P.x,P.y)},{passive:false});
+// Klyp og tofingerflytting (se felles/beroring.ts)
+registerViewport(svg,{
+  zoomAt:(f,cx,cy)=>{const P=pt({clientX:cx,clientY:cy});zoomAt(f,P.x,P.y)},
+  panBy:(dx,dy)=>{const k=state.view.w/svg.clientWidth;state.view.x-=dx*k;state.view.y-=dy*k;applyView()}});
 function pt(e){const p=svg.createSVGPoint();p.x=e.clientX;p.y=e.clientY;return p.matrixTransform(svg.getScreenCTM().inverse())}
 function addWire(a,b){
   if(a===b)return;

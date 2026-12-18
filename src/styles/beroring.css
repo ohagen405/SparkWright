@@ -1,0 +1,14 @@
+/* Klemmen som et trykk eller en ledning vil treffe (se felles/beroring.ts) */
+#svg circle[data-t].snap,#a-svg circle[data-t].snap{stroke:#f26b1d;stroke-width:5}
+/* Ingen tekstmarkering, forstørrelsesglass eller systemmeny ved langt trykk på platen */
+.board,.astage{-webkit-touch-callout:none;-webkit-user-select:none;user-select:none}
+/* Ikke dobbelttrykk-zoom på knapper */
+button,a,select,input{touch-action:manipulation}
+
+/* Med finger: større knapper og mer luft */
+html.touch .tools{gap:10px}
+html.touch .tools button,html.touch header button,html.touch .row button,html.touch .zoom button{min-height:48px;min-width:48px}
+html.touch .sw{width:42px;height:42px;min-height:42px}
+html.touch #qm .qi{min-height:50px;font-size:17px}
+html.touch #qm .qx{min-height:48px}
+html.touch #qm .qrow .sw{width:42px;height:42px}

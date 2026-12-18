@@ -4,6 +4,9 @@
 import './styles/del1.css';
 import './styles/anlegg.css';
 import './styles/anlegg-2.css';
+import './styles/beroring.css';
+// Berøring må lastes før spillet, så den ser pekerhendelsene først.
+import './felles/beroring';
 import './del1';
 import './anlegg';
 import './felles/hjelp';
