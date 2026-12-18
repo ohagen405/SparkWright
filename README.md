@@ -44,6 +44,7 @@ src/anlegg/                 del 2–8, anlegget
   ...
 src/felles/                 hjelp (F1), hurtigmenyen (høyreklikk) og berøring
   angre.ts                  angre (knappen, Ctrl+Z og hurtigmenyen), brukt av del1/angre.ts og anlegg/angre.ts
+  plateverktoy.ts           knappene som flyter over platen og verktøylinjen ved valgt ledning/komponent
   beroring.ts               større trefflate på klemmene, klyp-zoom, tofingerflytting og langt trykk
 ```
 

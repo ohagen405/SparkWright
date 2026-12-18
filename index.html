@@ -25,22 +25,32 @@
 <div class="grid">
 
   <section class="boardwrap">
-    <div class="tools" role="toolbar" aria-label="Ledningsverktøy">
-      <span style="font-weight:600">Ledningsfarge:</span>
-      <span id="swatches" style="display:flex;gap:6px;flex-wrap:wrap"></span>
-      <button id="undo" disabled title="Angre siste endring (Ctrl+Z)">↶ Angre</button>
-      <button id="delWire" disabled>Slett ledning</button>
+    <div class="board"><svg id="svg" viewBox="0 0 1650 1090" aria-label="Montasjeplate"></svg><div class="alarm" id="alarm" hidden></div>
+      <!-- Verktøy som flyter over platen (se src/felles/plateverktoy.ts) -->
+      <div class="ov ov-tr" role="toolbar" aria-label="Platen: farge, angre og zoom">
+        <button class="chip" id="colorChip" aria-haspopup="true" aria-expanded="false" title="Ledningsfarge for nye ledninger"><span class="dot"></span><span class="lbl">Farge</span></button>
+        <div class="pop" id="colorPop" hidden><span id="swatches" class="swrow"></span></div>
+        <button id="undo" class="ovb" disabled title="Angre siste endring (Ctrl+Z)" aria-label="Angre">↶</button>
+        <span class="zoom" role="group" aria-label="Zoom">
+          <button id="zOut" class="ovb" aria-label="Zoom ut" title="Zoom ut">−</button>
+          <span id="zPct" class="zpct">100 %</span>
+          <button id="zIn" class="ovb" aria-label="Zoom inn" title="Zoom inn">+</button>
+          <button id="zFit" class="ovb" title="Vis hele platen" aria-label="Vis hele platen">⤢</button>
+        </span>
+        <button class="ovb qmBtn" title="Flere valg (eller høyreklikk på platen)" aria-label="Flere valg">⋯</button>
+      </div>
+      <div class="ctx" id="ctxBar" role="toolbar" aria-label="Valgt ledning eller komponent" hidden>
+        <span class="ctxsw"></span>
+        <button class="ctxAuto" hidden>Autolegg</button>
+        <button id="delWire" disabled>Slett ledning</button>
+        <button id="sell" disabled>Selg komponent</button>
+      </div>
+    </div>
+    <!-- Sjeldne valg. De vises i hurtigmenyen (⋯ eller høyreklikk). -->
+    <div class="stash" hidden>
       <button id="autoW" title="Legg ledningene automatisk igjen">Autolegg alle</button>
       <button id="wideBtn" class="tog" aria-pressed="false" title="Flytt oppdraget under platen så platen blir større">Større plate</button>
-      <button id="sell" disabled>Selg komponent</button>
-      <span class="zoom" role="group" aria-label="Zoom">
-        <button id="zOut" aria-label="Zoom ut" title="Zoom ut">−</button>
-        <span id="zPct" class="zpct">100 %</span>
-        <button id="zIn" aria-label="Zoom inn" title="Zoom inn">+</button>
-        <button id="zFit" title="Vis hele platen">Hele platen</button>
-      </span>
     </div>
-    <div class="board"><svg id="svg" viewBox="0 0 1650 1090" aria-label="Montasjeplate"></svg><div class="alarm" id="alarm" hidden></div></div>
     <div class="status" id="status">Åpne «Butikk» øverst, kjøp komponenter og dra dem opp fra lageret. Klikk på en klemme og så på en annen for å trekke en ledning.</div>
   </section>
 
@@ -229,25 +239,33 @@
 </header>
 <div class="grid">
   <section>
-    <div class="tools" role="toolbar" aria-label="Ledningsverktøy">
-      <span style="font-weight:600" class="awt">Ledningsfarge:</span>
-      <span id="a-swatches" class="awt" style="display:flex;gap:6px;flex-wrap:wrap"></span>
-      <label id="a-xsWrap" class="axs" hidden>Tverrsnitt <select id="a-xs"></select></label>
-      <button id="a-undo" class="awt" disabled title="Angre siste endring (Ctrl+Z)">↶ Angre</button>
-      <button id="a-delWire" class="awt" disabled>Slett ledning</button>
+    <div class="astage" id="a-stage"><svg id="a-svg" viewBox="0 0 1650 1000" aria-label="Anlegg"></svg><svg id="a-fx" viewBox="0 0 1650 1000" aria-hidden="true"></svg><div class="alarm" id="a-alarm" hidden></div><div class="alpop" id="a-lpop" hidden></div>
+      <div class="ov ov-tc aot">Trykk på en modul for å gå inn i den. Hold inne START og STOPP på betjeningspanelene for å prøve anlegget.</div>
+      <div class="ov ov-tr" role="toolbar" aria-label="Platen: farge, angre og zoom">
+        <button id="a-out" class="main" hidden>← Oversikten</button>
+        <button class="chip awt" id="a-colorChip" aria-haspopup="true" aria-expanded="false" title="Ledningsfarge for nye ledninger"><span class="dot"></span><span class="lbl">Farge</span></button>
+        <div class="pop" id="a-colorPop" hidden><span id="a-swatches" class="swrow"></span><label id="a-xsWrap" class="axs" hidden>Tverrsnitt <select id="a-xs"></select></label></div>
+        <button id="a-undo" class="ovb awt" disabled title="Angre siste endring (Ctrl+Z)" aria-label="Angre">↶</button>
+        <span class="zoom awt" role="group" aria-label="Zoom">
+          <button id="a-zOut" class="ovb" aria-label="Zoom ut" title="Zoom ut">−</button>
+          <span id="a-zPct" class="zpct">100 %</span>
+          <button id="a-zIn" class="ovb" aria-label="Zoom inn" title="Zoom inn">+</button>
+          <button id="a-zFit" class="ovb" title="Vis hele modulen" aria-label="Vis hele modulen">⤢</button>
+        </span>
+        <button class="ovb qmBtn" title="Flere valg (eller høyreklikk på platen)" aria-label="Flere valg">⋯</button>
+      </div>
+      <div class="acp" id="a-cp" hidden role="dialog" aria-labelledby="a-cpT"><div class="acph"><b id="a-cpT"></b><button id="a-cpX" aria-label="Lukk">×</button></div><div id="a-cpB"></div></div>
+      <div class="ctx" id="a-ctxBar" role="toolbar" aria-label="Valgt ledning" hidden>
+        <span class="ctxsw"></span>
+        <button class="ctxAuto" hidden>Autolegg</button>
+        <button id="a-delWire" disabled>Slett ledning</button>
+      </div>
+    </div>
+    <div class="stash" hidden>
       <button id="a-autoW" class="awt" title="Legg ledningene automatisk igjen">Autolegg alle</button>
       <button id="a-wideBtn" class="tog" aria-pressed="false" title="Flytt sidepanelet under så modulen blir større">Større plate</button>
       <button id="a-resetMod" class="awt">Nullstill modulen</button>
-      <span class="zoom awt" role="group" aria-label="Zoom">
-        <button id="a-zOut" aria-label="Zoom ut" title="Zoom ut">−</button>
-        <span id="a-zPct" class="zpct">100 %</span>
-        <button id="a-zIn" aria-label="Zoom inn" title="Zoom inn">+</button>
-        <button id="a-zFit" title="Vis hele modulen">Hele</button>
-        <button id="a-out" class="main" hidden>← Ut til oversikten</button>
-      </span>
-      <span class="aot" style="font-weight:600">Trykk på en modul for å gå inn i den. Hold inne START og STOPP på betjeningspanelene for å prøve anlegget.</span>
     </div>
-    <div class="astage" id="a-stage"><svg id="a-svg" viewBox="0 0 1650 1000" aria-label="Anlegg"></svg><svg id="a-fx" viewBox="0 0 1650 1000" aria-hidden="true"></svg><div class="alarm" id="a-alarm" hidden></div><div class="alpop" id="a-lpop" hidden></div><div class="acp" id="a-cp" hidden role="dialog" aria-labelledby="a-cpT"><div class="acph"><b id="a-cpT"></b><button id="a-cpX" aria-label="Lukk">×</button></div><div id="a-cpB"></div></div></div>
     <div class="status" id="a-status" aria-live="polite"></div>
     <div id="a-hmi" class="plced hmicard" hidden></div>
     <div id="a-plcEd" class="plced" hidden></div>

@@ -5,6 +5,7 @@ import './styles/del1.css';
 import './styles/anlegg.css';
 import './styles/anlegg-2.css';
 import './styles/beroring.css';
+import './styles/plateverktoy.css';
 // Berøring må lastes før spillet, så den ser pekerhendelsene først.
 import './felles/beroring';
 import './del1';
@@ -14,3 +15,4 @@ import './del1/angre';
 import './anlegg/angre';
 import './felles/hjelp';
 import './felles/hurtigmeny';
+import './felles/plateverktoy';

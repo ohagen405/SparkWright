@@ -1,0 +1,53 @@
+/* Verktøy som flyter over platen (se src/felles/plateverktoy.ts) */
+.board,.astage{position:relative}
+.stash{display:none!important}
+.ov{position:absolute;z-index:4;display:flex;gap:6px;align-items:center}
+.ov[hidden]{display:none}
+.ov-tl{top:10px;left:10px}
+.ov-tr{top:10px;right:10px}
+.ov-tc{bottom:12px;left:50%;transform:translateX(-50%);width:max-content;max-width:min(60%,520px);padding:7px 14px;border-radius:10px;background:#1d2126d9;color:#fff;font:600 14px/1.35 Barlow,sans-serif;text-align:center;pointer-events:none}
+.board .alarm,.astage .alarm{top:62px}
+
+/* Runde knapper på platen */
+.ov .ovb,.ov .chip,.ov .zoom{background:color-mix(in srgb,var(--panel) 92%,transparent);border:1px solid var(--line);box-shadow:0 2px 8px #0002;color:var(--ink)}
+.ov .ovb{min-width:40px;min-height:40px;width:40px;height:40px;padding:0;border-radius:12px;font:600 20px/1 Barlow,sans-serif;display:inline-flex;align-items:center;justify-content:center;cursor:pointer}
+.ov .zoom{display:flex;align-items:center;gap:2px;margin:0;padding:2px;border-radius:14px}
+.ov .zoom .ovb{border:0;box-shadow:none;background:transparent}
+.ov .zoom .ovb:disabled{display:none}
+.ov .zpct{min-width:46px;font-size:13px;text-align:center;font-weight:700;color:var(--mute)}
+#undo:disabled,#a-undo:disabled{display:none}
+.ov .ovb:hover:not(:disabled){background:#ffe1cc}
+#a-out{min-height:40px;border-radius:12px;box-shadow:0 2px 8px #0002}
+
+/* Fargeprikken og fargevalget */
+.ov .chip{display:inline-flex;align-items:center;gap:8px;min-height:40px;padding:0 14px 0 6px;border-radius:20px;font:600 15px Barlow,sans-serif;cursor:pointer}
+.ov .chip .dot{width:28px;height:28px;border-radius:50%;border:2px solid #0003;flex:none}
+.ov .pop{position:absolute;top:calc(100% + 6px);right:0;display:flex;flex-direction:column;gap:10px;padding:12px;min-width:220px;background:var(--panel);color:var(--ink);border:1px solid var(--line);border-radius:14px;box-shadow:0 10px 28px #0004}
+.ov .pop[hidden]{display:none}
+.ov .swrow{display:flex;flex-wrap:wrap;gap:8px;max-width:300px}
+.ov .axs{display:flex;gap:8px;align-items:center;font-weight:600}
+.ov .axs[hidden]{display:none}
+
+/* Verktøylinjen ved det som er valgt */
+.ctx{position:absolute;z-index:6;display:flex;flex-wrap:wrap;align-items:center;gap:6px;max-width:calc(100% - 16px);padding:6px;background:var(--panel);color:var(--ink);border:1px solid var(--line);border-radius:14px;box-shadow:0 10px 28px #0004}
+.ctx[hidden],.ctx [hidden]{display:none}
+.ctx button:disabled{display:none}
+.ctx button{min-height:38px;border-radius:10px}
+.ctx .ctxsw{display:flex;gap:4px;padding-right:4px;border-right:1px solid var(--line)}
+.ctx .ctxsw .sw{width:28px;height:28px;min-height:28px;padding:0;border-radius:50%;border:2px solid #0002}
+.ctx #delWire,.ctx #a-delWire{color:#b3261e;border-color:#e3a59f}
+
+html.touch .ov .ovb{width:48px;height:48px;min-width:48px;min-height:48px}
+html.touch .ov .chip,html.touch #a-out{min-height:48px}
+html.touch .ctx button{min-height:46px}
+html.touch .ctx .ctxsw .sw{width:36px;height:36px}
+
+/* Smal skjerm: bare ikoner, så platen synes */
+@media (max-width:700px){
+  .ov .chip .lbl,.ov .zpct{display:none}
+  .ov .chip{padding:0 5px}
+  .ov-tr{top:6px;right:6px;gap:4px}
+  html.touch .ov .ovb{width:42px;height:42px;min-width:42px;min-height:42px}
+  html.touch .ov .chip{min-height:42px}
+  .ov-tc{font-size:12px;max-width:90%}
+}

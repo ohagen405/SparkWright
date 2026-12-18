@@ -20,13 +20,13 @@ const TUT=[
  {t:'Kjøp en grønn lampe',x:'Kjøp også en «Grønn signallampe» under Signal. Den har klemmene X1 og X2.',ok:()=>has('lampg')},
  {t:'Lukk butikken',x:'Trykk «Lukk» øverst i butikken, trykk Esc eller klikk på platen.',ok:()=>$('shopBox').hidden},
  {t:'Dra komponentene opp',x:'Det du kjøper, havner i lageret nederst på platen. Ta tak i startknappen og lampen med musa eller fingeren, og dra dem opp på platen.',ok:()=>['start','lampg'].every(t=>S().comps.some(c=>c.type===t&&c.y+DEF[t].h<=STORE-4))},
- {t:'Zoom og flytt platen',x:'Platen er stor. Bruk + og − over platen, eller hjulet på musa, for å zoome inn og ut. Dra i en tom del av platen for å flytte deg rundt. «Hele platen» viser alt igjen. Trykk «Neste» når du har prøvd.',el:'zIn'},
- {t:'Velg ledningsfarge',x:'Styrestrøm på 24 V kobles med mørkeblå ledning. Trykk på den mørkeblå fargen over platen. Fargen gjelder for de neste ledningene du trekker.',el:'swatches',ok:()=>tf().swatch},
+ {t:'Zoom og flytt platen',x:'Platen er stor. Bruk + og − øverst til høyre på platen, hjulet på musa eller to fingre (klyp) for å zoome inn og ut. Dra i en tom del av platen for å flytte deg rundt. ⤢ viser hele platen igjen. Trykk «Neste» når du har prøvd.',el:'zIn'},
+ {t:'Velg ledningsfarge',x:'Styrestrøm på 24 V kobles med mørkeblå ledning. Trykk på fargeprikken øverst til høyre på platen og velg mørkeblå. Fargen gjelder for de neste ledningene du trekker.',el:'colorChip',ok:()=>tf().swatch},
  {t:'Trekk din første ledning',x:'Klikk på klemmen +24 på strømforsyningen og så på klemme 13 på startknappen. Du kan også dra fra den ene klemmen til den andre. Klemmene du skal bruke, blinker.',ring:()=>['psu:+24','start:13'],ok:()=>linked('psu:+24','start:13')},
  {t:'Koble startknappen til lampen',x:'Trekk en ledning fra klemme 14 på startknappen til X1 på lampen.',ring:()=>['start:14','lampg:X1'],ok:()=>linked('start:14','lampg:X1')},
  {t:'Lukk kretsen',x:'Trekk en ledning fra X2 på lampen tilbake til 0V på strømforsyningen. Strømmen må alltid ha en vei tilbake til kilden.',ring:()=>['lampg:X2','psu:0V'],ok:()=>linked('lampg:X2','psu:0V')},
  {t:'Prøv kretsen selv',x:'Hold inne den grønne knappen på platen. Lampen skal lyse så lenge du holder knappen inne.',ring:()=>[],ok:()=>tf().lit},
- {t:'Følg og endre en ledning',x:'Pek på en ledning, så blir hele ledningen oransje. Klikk på den for å velge den. Da kan du velge en annen farge eller trykke «Slett ledning». Komponenter velger du på samme måte, og «Selg komponent» gir deg pengene tilbake.',ok:()=>tf().sel},
+ {t:'Følg og endre en ledning',x:'Pek på en ledning, så blir hele ledningen oransje. Klikk på den for å velge den. Da dukker det opp knapper ved ledningen: velg en annen farge eller trykk «Slett ledning». Komponenter velger du på samme måte, og «Selg komponent» gir deg pengene tilbake. Har du gjort noe feil, trykker du ↶ (angre) øverst til høyre på platen eller Ctrl+Z.',ok:()=>tf().sel},
  {t:'Kjør testen',x:'Trykk «Kjør test». Spillet prøver kretsen steg for steg. Hvis noe er feil, forklarer det hva og hvorfor.',el:'test',ok:()=>S().done},
  {t:'Ferdig!',x:'Bra jobbet! Du har fått credits og låst opp nivå 1. I nivåene kan du trykke «Vis skjema» hvis du står fast. Det koster 10 credits. Åpne «Nivåer» øverst for å starte nivå 1.',el:'openLv'}
 ];

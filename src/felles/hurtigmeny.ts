@@ -1,14 +1,15 @@
 // @ts-nocheck
 // Hurtigmenyen som åpnes med høyreklikk.
 (()=>{const qm=document.getElementById('qm'),$=id=>document.getElementById(id);
-const vis=id=>{const e=$(id);return e&&!e.hidden&&!e.disabled&&e.offsetParent!==null};
+// Knapper i .stash er skjult på skjermen, men skal vises i hurtigmenyen.
+const vis=id=>{const e=$(id);return e&&!e.hidden&&!e.disabled&&(e.offsetParent!==null||(!!e.closest('.stash')&&e.closest('.stash').parentElement.offsetParent!==null))};
 const busy=()=>[...document.querySelectorAll('.overlay')].some(o=>!o.hidden&&o.id!=='anl');
 let keep=false,hk=null;
 function build(){
   const A=!$('anl').hidden,p=A?'a-':'',out=[];
   if(hk)out.push(`<div class="qsec"><button class="qi" role="menuitem" data-qhelp="${hk}"><span>Hjelp: ${window.SWHELP.name(hk)}</span><small>F1</small></button></div>`);
   const sw=$(p+'swatches');
-  if(sw&&sw.offsetParent!==null&&sw.children.length){
+  if(sw&&vis(p+'colorChip')&&sw.children.length){
     out.push(`<div class="qsec"><h3>Ledningsfarge</h3><div class="qrow">${[...sw.querySelectorAll('[data-col]')].map((b,i)=>`<button class="sw" role="menuitemradio" data-qcol="${i}" title="${b.title}" aria-label="${b.title}" aria-pressed="${b.getAttribute('aria-pressed')}" style="${b.getAttribute('style')}"></button>`).join('')}</div></div>`)}
   if(A&&vis('a-xs')){const s=$('a-xs');
     out.push(`<div class="qsec"><h3>Tverrsnitt</h3><div class="qrow">${[...s.options].map(o=>`<button class="qx" role="menuitemradio" data-qxs="${o.value}" aria-pressed="${o.value===s.value}">${o.textContent}</button>`).join('')}</div></div>`)}
@@ -17,7 +18,7 @@ function build(){
   it(p+'delWire','Slett ledning','Delete');
   if(vis(p+'delWire'))it(p+'autoW','Autolegg ledningen');
   it('sell');
-  if(A){it('a-shopBtn','Butikk');it('a-out','Ut til oversikten');it('a-trip');it('a-testBtn','Kjør test');it('a-tasksBtn','Nivåer')}
+  if(A){it('a-shopBtn','Butikk');it('a-out','Ut til oversikten');it('a-resetMod');it('a-trip');it('a-testBtn','Kjør test');it('a-tasksBtn','Nivåer')}
   else{it('openShop','Butikk');it('test','Kjør test');it('hint');it('openLv','Nivåer')}
   if(!vis(p+'delWire'))it(p+'autoW','Autolegg alle');
   if(items.length)out.push(`<div class="qsec">${items.join('')}</div>`);

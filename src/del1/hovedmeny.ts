@@ -22,7 +22,7 @@ function hideMenu(){$('menuBox').hidden=true}
 function startGame(){if(window.ANL&&window.ANL.isOpen())window.ANL.close();normalize();applyLevel();state.view={x:0,y:0,w:W,h:H};applyView();hideMenu();
   const m=state.slots.find(x=>x.id===state.slotId);$('lvlName').textContent=(m?m.name+' · ':'')+L().head}
 $('newForm').addEventListener('submit',e=>{e.preventDefault();const name=$('newName').value.trim()||`Spill ${state.slots.length+1}`;
-  const id='s'+Date.now().toString(36);state.G={credits:START,cur:0,L:[],ver:5};state.slotId=id;state.slots.push({id,name,updated:Date.now(),credits:START,cur:0,done:0});save();startGame();status(`Nytt spill «${name}» er startet. Følg veilederen til høyre.`)});
+  const id='s'+Date.now().toString(36);state.G={credits:START,cur:0,L:[],ver:5};state.slotId=id;state.slots.push({id,name,updated:Date.now(),credits:START,cur:0,done:0});save();startGame();status(`Nytt spill «${name}» er startet. Følg veilederen.`)});
 $('saves').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;
   if(b.dataset.load){const id=b.dataset.load;if(id===state.slotId){hideMenu();return}const g=rd(SK(id));if(!g){status('Fant ikke spillet.');return}state.G=g;state.slotId=id;startGame();status(`Du fortsetter «${state.slots.find(x=>x.id===id).name}».`)}
   else if(b.dataset.del){if(!b.dataset.armed){b.dataset.armed=1;b.textContent='Trykk igjen for å slette';b.classList.add('main');setTimeout(()=>{if(b.isConnected){delete b.dataset.armed;b.textContent='Slett';b.classList.remove('main')}},4000);return}
