@@ -43,6 +43,7 @@ src/anlegg/                 del 2–8, anlegget
   simulering.ts, test.ts    simulering og testmotor
   ...
 src/felles/                 hjelp (F1), hurtigmenyen (høyreklikk) og berøring
+  angre.ts                  angre (knappen, Ctrl+Z og hurtigmenyen), brukt av del1/angre.ts og anlegg/angre.ts
   beroring.ts               større trefflate på klemmene, klyp-zoom, tofingerflytting og langt trykk
 ```
 

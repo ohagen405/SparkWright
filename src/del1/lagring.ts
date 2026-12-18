@@ -1,5 +1,6 @@
 // @ts-nocheck
 // Lagring i nettleseren og lagrede spill
+import { noteSave } from '../felles/angre';
 import './nivaer'; // kjøres etter denne, som i den gamle enkeltfilen
 import { state } from './state';
 import { DEF, H, KEY, OLDKEY, START, W } from './komponenter';
@@ -16,7 +17,7 @@ export const dev=()=>{try{return localStorage.getItem('sparkwright-dev')==='1'}c
 export const L=()=>LV[state.G.cur],S=()=>state.G.L[state.G.cur]||(state.G.L[state.G.cur]=freshL());
 export const open=i=>LV[i].fault?(dev()||[1,2,3,4,5].some(j=>state.G.L[j]&&state.G.L[j].done)):!!LV[i].sandbox||(dev()&&!!LV[i].steps)||!!LV[i].steps&&(i===0||!!(state.G.L[i-1]&&state.G.L[i-1].done));
 export const save=()=>{if(!state.slotId)return;try{state.G.updated=Date.now();localStorage.setItem(SK(state.slotId),JSON.stringify(state.G));const m=state.slots.find(x=>x.id===state.slotId);
-  if(m){m.v=5;m.updated=state.G.updated;m.credits=state.G.credits;m.cur=state.G.cur;m.done=state.G.L.filter((l,i)=>l&&l.done&&LV[i]&&!LV[i].sandbox&&!LV[i].intro).length}localStorage.setItem(IDX,JSON.stringify(state.slots))}catch(e){}};
+  if(m){m.v=5;m.updated=state.G.updated;m.credits=state.G.credits;m.cur=state.G.cur;m.done=state.G.L.filter((l,i)=>l&&l.done&&LV[i]&&!LV[i].sandbox&&!LV[i].intro).length}localStorage.setItem(IDX,JSON.stringify(state.slots))}catch(e){}noteSave()};
 // Referansebetegnelse med bindestrek først: laveste ledige nummer, motorvern starter på -F2.
 export function spot(d){const B=comps().map(c=>{const e=DEF[c.type];return[c.x-8,c.y-(DEF[c.type].mot?24:8),c.x+e.w+8,c.y+e.h+8]});
   const free=(x,y)=>!B.some(r=>x<r[2]&&x+d.w>r[0]&&y<r[3]&&y+d.h>r[1]);

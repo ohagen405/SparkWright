@@ -13,6 +13,7 @@ function build(){
   if(A&&vis('a-xs')){const s=$('a-xs');
     out.push(`<div class="qsec"><h3>Tverrsnitt</h3><div class="qrow">${[...s.options].map(o=>`<button class="qx" role="menuitemradio" data-qxs="${o.value}" aria-pressed="${o.value===s.value}">${o.textContent}</button>`).join('')}</div></div>`)}
   const items=[];const it=(id,lab,sm)=>{if(vis(id))items.push(`<button class="qi" role="menuitem" data-qid="${id}"><span>${lab||$(id).textContent.trim()}</span>${sm?`<small>${sm}</small>`:''}</button>`)};
+  it(p+'undo','Angre','Ctrl+Z');
   it(p+'delWire','Slett ledning','Delete');
   if(vis(p+'delWire'))it(p+'autoW','Autolegg ledningen');
   it('sell');

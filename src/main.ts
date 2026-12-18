@@ -9,5 +9,8 @@ import './styles/beroring.css';
 import './felles/beroring';
 import './del1';
 import './anlegg';
+// Angre må lastes etter delene, fordi den kobler seg på platene deres.
+import './del1/angre';
+import './anlegg/angre';
 import './felles/hjelp';
 import './felles/hurtigmeny';
